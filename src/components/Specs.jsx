@@ -8,7 +8,7 @@ export default function Specs({ specs }) {
         <table className="w-full text-left text-sm sm:text-base">
           <tbody className="divide-y divide-slate-200">
             {specs.map((spec) => (
-              <tr key={spec.label} className="hover:bg-slate-50">
+              <tr key={spec.label} className="transition-colors duration-200 hover:bg-slate-50">
                 <th scope="row" className="w-1/2 px-4 py-3 font-semibold text-slate-700 md:w-1/3">
                   {spec.label}
                 </th>

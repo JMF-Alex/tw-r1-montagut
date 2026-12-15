@@ -20,6 +20,7 @@ function Stars({ rating }) {
 
 export default function ProductInfo({ product }) {
   const [color, setColor] = useState(0)
+  const [quantity, setQuantity] = useState(1)
 
   return (
     <div className="flex flex-col gap-6">
@@ -48,7 +49,7 @@ export default function ProductInfo({ product }) {
               onClick={() => setColor(index)}
               aria-pressed={color === index}
               aria-label={option.name}
-              className={`h-10 w-10 rounded-full border-2 border-slate-300 ring-offset-2 hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${option.swatch} ${
+              className={`h-10 w-10 rounded-full border-2 border-slate-300 ring-offset-2 hover:scale-110 transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${option.swatch} ${
                 color === index ? 'ring-2 ring-indigo-600' : ''
               }`}
             />
@@ -56,12 +57,37 @@ export default function ProductInfo({ product }) {
         </div>
       </fieldset>
 
-      <button
-        type="button"
-        className="w-full rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 sm:w-auto"
-      >
-        Add to cart
-      </button>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex w-fit items-center rounded-lg border border-slate-300 bg-white">
+          <button
+            type="button"
+            onClick={() => setQuantity(quantity - 1)}
+            disabled={quantity === 1}
+            aria-label="Decrease quantity"
+            className="rounded-l-lg px-4 py-3 text-lg transition duration-200 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:bg-transparent"
+          >
+            −
+          </button>
+          <output className="w-10 text-center font-semibold" aria-live="polite">
+            {quantity}
+          </output>
+          <button
+            type="button"
+            onClick={() => setQuantity(quantity + 1)}
+            disabled={quantity === 10}
+            aria-label="Increase quantity"
+            className="rounded-r-lg px-4 py-3 text-lg transition duration-200 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:text-slate-300 disabled:hover:bg-transparent"
+          >
+            +
+          </button>
+        </div>
+        <button
+          type="button"
+          className="w-full rounded-lg bg-indigo-600 px-6 py-3 font-semibold text-white transition duration-200 hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 sm:w-auto"
+        >
+          Add {quantity} to cart · ${(product.price * quantity).toFixed(2)}
+        </button>
+      </div>
     </div>
   )
 }

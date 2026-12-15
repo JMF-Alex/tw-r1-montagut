@@ -8,7 +8,7 @@ export default function Reviews({ reviews }) {
         {reviews.map((review) => (
           <li
             key={review.id}
-            className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md"
+            className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:shadow-md"
           >
             <p className="text-amber-400" role="img" aria-label={`${review.rating} out of 5 stars`}>
               {'★'.repeat(review.rating)}

@@ -18,7 +18,7 @@ export default function Gallery({ images }) {
               onClick={() => setSelected(index)}
               aria-label={`Show image ${index + 1}`}
               aria-pressed={selected === index}
-              className={`w-full overflow-hidden rounded-lg border-2 hover:border-indigo-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+              className={`w-full overflow-hidden rounded-lg border-2 hover:border-indigo-400 transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 selected === index ? 'border-indigo-600' : 'border-transparent'
               }`}
             >

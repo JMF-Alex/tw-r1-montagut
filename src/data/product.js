@@ -23,3 +23,34 @@ export const product = {
     { name: 'Ocean Blue', swatch: 'bg-blue-600' },
   ],
 }
+
+export const specs = [
+  { label: 'Driver size', value: '40 mm dynamic' },
+  { label: 'Frequency response', value: '4 Hz – 40 kHz' },
+  { label: 'Noise cancellation', value: 'Adaptive hybrid ANC' },
+  { label: 'Battery life', value: 'Up to 40 hours' },
+  { label: 'Charging', value: 'USB-C, 10 min = 5 hours' },
+  { label: 'Connectivity', value: 'Bluetooth 5.3, 3.5 mm cable' },
+  { label: 'Weight', value: '255 g' },
+]
+
+export const reviews = [
+  {
+    id: 1,
+    author: 'Maria G.',
+    rating: 5,
+    text: 'The noise cancellation is outstanding. I use them every day on the train and the battery lasts all week.',
+  },
+  {
+    id: 2,
+    author: 'David L.',
+    rating: 4,
+    text: 'Great sound and very comfortable. The case could be a bit smaller, but the quality is excellent for the price.',
+  },
+  {
+    id: 3,
+    author: 'Sofia R.',
+    rating: 5,
+    text: 'Fast charging saved me more than once. Bluetooth pairing is instant and the microphone is crystal clear.',
+  },
+]
